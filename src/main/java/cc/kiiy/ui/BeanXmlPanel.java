@@ -19,7 +19,7 @@ public class BeanXmlPanel extends JPanel {
     public BeanXmlPanel() {
         super(new BorderLayout(10, 10));
         setBorder(new EmptyBorder(10, 10, 10, 10));
-        
+
         JPanel configPanel = new JPanel(new GridBagLayout());
         configPanel.setBorder(new TitledBorder("BeanXML Payload 生成"));
         GridBagConstraints gbc = new GridBagConstraints();
@@ -80,7 +80,7 @@ public class BeanXmlPanel extends JPanel {
 
         add(configPanel, BorderLayout.NORTH);
         add(resultPanel, BorderLayout.CENTER);
-        
+
         setupListeners();
     }
 
@@ -142,9 +142,5 @@ public class BeanXmlPanel extends JPanel {
         Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
         clipboard.setContents(selection, null);
         JOptionPane.showMessageDialog(this, "已复制到剪贴板！");
-    }
-
-    public String getCurrentConnectionInfo() {
-        return "";
     }
 }

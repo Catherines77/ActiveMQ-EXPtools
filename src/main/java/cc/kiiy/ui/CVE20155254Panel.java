@@ -102,10 +102,6 @@ public class CVE20155254Panel extends JPanel {
         resultArea.setText(result);
     }
 
-    public void appendResult(String text) {
-        resultArea.append(text + "\n");
-    }
-
     public void addExecuteListener(ActionListener listener) {
         executeButton.addActionListener(listener);
     }

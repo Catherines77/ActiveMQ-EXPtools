@@ -57,21 +57,21 @@ public class TopPanel extends JPanel {
         gbc.gridx = 5;
         gbc.weightx = 0.3;
         formPanel.add(usernameField, gbc);
-        
+
         JLabel passLabel = new JLabel("密码:");
         passLabel.setFont(new Font("Microsoft YaHei UI", Font.PLAIN, 16));
         gbc.gridx = 6;
         gbc.weightx = 0;
         formPanel.add(passLabel, gbc);
-        
+
         passwordField = new JTextField(10);
         passwordField.setFont(new Font("Microsoft YaHei UI", Font.PLAIN, 16));
         gbc.gridx = 7;
         gbc.weightx = 0.3;
         formPanel.add(passwordField, gbc);
-        
+
         gbc.gridy = 1;
-        
+
         JLabel httpLabel = new JLabel("恶意XML服务器地址:");
         httpLabel.setFont(new Font("Microsoft YaHei UI", Font.PLAIN, 16));
         gbc.gridx = 0;
@@ -85,37 +85,21 @@ public class TopPanel extends JPanel {
         gbc.weightx = 1.0;
         gbc.gridwidth = 3;
         formPanel.add(httpServerField, gbc);
-        
-        httpServerField.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
-            public void changedUpdate(javax.swing.event.DocumentEvent e) { updateXmlUrl(); }
-            public void removeUpdate(javax.swing.event.DocumentEvent e) { updateXmlUrl(); }
-            public void insertUpdate(javax.swing.event.DocumentEvent e) { updateXmlUrl(); }
-            
-            private void updateXmlUrl() {
-                Container parent = TopPanel.this.getParent();
-                while (parent != null && !(parent instanceof MainFrame)) {
-                    parent = parent.getParent();
-                }
-                if (parent instanceof MainFrame) {
-                    ((MainFrame) parent).updateCVE202640466DiscoveryContent();
-                }
-            }
-        });
-        
+
         JLabel openWireLabel = new JLabel(" OpenWire端口:");
         openWireLabel.setFont(new Font("Microsoft YaHei UI", Font.PLAIN, 16));
         gbc.gridx = 4;
         gbc.weightx = 0;
         gbc.gridwidth = 1;
         formPanel.add(openWireLabel, gbc);
-        
+
         openWirePortField = new JTextField("61616", 5);
         openWirePortField.setFont(new Font("Microsoft YaHei UI", Font.PLAIN, 16));
         gbc.gridx = 5;
         gbc.weightx = 0.0;
         gbc.gridwidth = 1;
         formPanel.add(openWirePortField, gbc);
-        
+
         // 占位符，用来吃掉第二行右侧多余的空间，防止其它组件变形
         gbc.gridx = 6;
         gbc.weightx = 1.0;
@@ -144,7 +128,8 @@ public class TopPanel extends JPanel {
         formPanel.add(vulnLabel, gbc);
 
         String[] vulns = {"CVE-2015-5254", "CVE-2016-3088", "CVE-2022-41678",
-                "CVE-2023-46604", "CVE-2024-32114", "CVE-2026-34197", "CVE-2026-40466", "CVE-2026-42588", "All"};
+                "CVE-2023-46604", "CVE-2024-32114", "CVE-2026-34197", "CVE-2026-40466", "CVE-2026-42588",
+                "CVE-2026-149118", "All"};
         vulnComboBox = new JComboBox<>(vulns);
         vulnComboBox.setFont(new Font("Microsoft YaHei UI", Font.PLAIN, 16));
         gbc.gridx = 5;

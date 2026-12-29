@@ -87,43 +87,22 @@ public class TargetEnvPanel extends JPanel {
         add(new JScrollPane(resultPane), BorderLayout.CENTER);
     }
 
-    // ... 其他方法保持不变 (setEnvInfo, clearEnvInfo, appendResult 等)
-
     public void setEnvInfo(String baseUrl, String hostname, String version, String uptime) {
         baseUrlField.setText(baseUrl != null ? baseUrl : "");
         hostnameField.setText(hostname != null ? hostname : "");
         versionField.setText(version != null ? version : "");
     }
 
-    public void clearEnvInfo() {
-        baseUrlField.setText("");
-        hostnameField.setText("");
-        versionField.setText("");
-    }
-
-    public void appendResult(String text) {
-        setResult(text, true);
-    }
-
     public void setResult(String text) {
-        setResult(text, false);
-    }
-    
-    private void setResult(String text, boolean append) {
-        if (!append) {
-            resultPane.setText("");
-        }
+        resultPane.setText("");
         if (text == null || text.isEmpty()) {
             return;
         }
-        
+
         StyledDocument doc = resultPane.getStyledDocument();
-        Style defaultStyle = resultPane.addStyle("Default", null);
-        StyleConstants.setForeground(defaultStyle, resultPane.getForeground());
-        
-        Style successStyle = resultPane.addStyle("Success", null);
-        StyleConstants.setForeground(successStyle, new Color(46, 204, 113)); // 绿色
-        
+        Style defaultStyle = reuseStyle("Default", resultPane.getForeground());
+        Style successStyle = reuseStyle("Success", new Color(46, 204, 113)); // 绿色
+
         String[] lines = text.split("\n");
         try {
             for (int i = 0; i < lines.length; i++) {
@@ -142,8 +121,14 @@ public class TargetEnvPanel extends JPanel {
         }
     }
 
-    public String getResult() {
-        return resultPane.getText();
+    /** 复用已存在的 Style，避免每次刷新输出都在文档里堆一份新样式 */
+    private Style reuseStyle(String name, Color color) {
+        Style style = resultPane.getStyle(name);
+        if (style == null) {
+            style = resultPane.addStyle(name, null);
+        }
+        StyleConstants.setForeground(style, color);
+        return style;
     }
 
     public void clearResult() {

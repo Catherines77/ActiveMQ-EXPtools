@@ -25,6 +25,11 @@ public class JolokiaLoadXmlPanel extends JPanel {
     private JButton clearNCCVE202642588Button;
     private JTextArea cve202642588ResultArea;
 
+    // CVE-2026-149118 Components (WebSocket 子协议注入)
+    private JTextField cve2026149118WsPortField;
+    private JButton injectCVE2026149118Button;
+    private JTextArea cve2026149118ResultArea;
+
     public JolokiaLoadXmlPanel() {
         setLayout(new BorderLayout(10, 10));
         setBorder(new EmptyBorder(10, 10, 10, 10));
@@ -33,6 +38,7 @@ public class JolokiaLoadXmlPanel extends JPanel {
         tabbedPane.addTab("CVE-2026-34197", createCVE202634197Panel());
         tabbedPane.addTab("CVE-2026-40466", createCVE202640466Panel());
         tabbedPane.addTab("CVE-2026-42588", createCVE202642588Panel());
+        tabbedPane.addTab("CVE-2026-149118", createCVE2026149118Panel());
 
         add(tabbedPane, BorderLayout.CENTER);
     }
@@ -130,6 +136,45 @@ public class JolokiaLoadXmlPanel extends JPanel {
         return panel;
     }
 
+    private JPanel createCVE2026149118Panel() {
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        Font font = new Font("Microsoft YaHei UI", Font.PLAIN, 14);
+
+        JLabel wsPortLabel = new JLabel("WebSocket端口:");
+        wsPortLabel.setFont(font);
+
+        cve2026149118WsPortField = new JTextField("61614", 6);
+        cve2026149118WsPortField.setFont(font);
+        cve2026149118WsPortField.setToolTipText("ActiveMQ WebSocket 传输端口，默认 61614");
+
+        injectCVE2026149118Button = new JButton("远程加载xml");
+        injectCVE2026149118Button.setFont(new Font("Microsoft YaHei UI", Font.BOLD, 14));
+
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
+        buttonPanel.add(wsPortLabel);
+        buttonPanel.add(cve2026149118WsPortField);
+        buttonPanel.add(injectCVE2026149118Button);
+
+        cve2026149118ResultArea = new JTextArea(10, 50);
+        cve2026149118ResultArea.setFont(font);
+        cve2026149118ResultArea.setEditable(false);
+        cve2026149118ResultArea.setLineWrap(true);
+        cve2026149118ResultArea.setWrapStyleWord(true);
+        cve2026149118ResultArea.setText("提示：请先在“BeanXML生成”面板中生成 XML 载荷，\n"
+                + "并将其部署到你的恶意 HTTP 服务器（即上方“恶意XML服务器地址”指向的文件）。\n"
+                + "该向量走 ActiveMQ 的 WebSocket 传输端口（默认 61614），走原始 HTTP Upgrade 请求，\n"
+                + "不经过 Jolokia、也不需要用户名密码");
+
+        JPanel resultPanel = new JPanel(new BorderLayout(5, 5));
+        resultPanel.setBorder(new TitledBorder("执行输出"));
+        resultPanel.add(new JScrollPane(cve2026149118ResultArea), BorderLayout.CENTER);
+
+        panel.add(buttonPanel, BorderLayout.NORTH);
+        panel.add(resultPanel, BorderLayout.CENTER);
+
+        return panel;
+    }
+
     public void addInjectCVE202634197Listener(ActionListener listener) {
         injectCVE202634197Button.addActionListener(listener);
     }
@@ -164,6 +209,22 @@ public class JolokiaLoadXmlPanel extends JPanel {
 
     public void setCVE202642588ResultText(String text) {
         cve202642588ResultArea.setText(text);
+    }
+
+    public void addInjectCVE2026149118Listener(ActionListener listener) {
+        injectCVE2026149118Button.addActionListener(listener);
+    }
+
+    public void setCVE2026149118ResultText(String text) {
+        cve2026149118ResultArea.setText(text);
+    }
+
+    public int getCVE2026149118WsPort() {
+        try {
+            return Integer.parseInt(cve2026149118WsPortField.getText().trim());
+        } catch (Exception e) {
+            return 61614;
+        }
     }
 
 }
